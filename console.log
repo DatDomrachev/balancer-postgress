@@ -1,0 +1,209 @@
+// Нормальный запуск, postgres_ip и backend_id меняются балансировщик работает
+Send 20 requests to http://localhost:8080/data...
+{"backend_id":"backend1","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:23:49.191036+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:23:49.729951+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:23:50.259421+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:23:50.792561+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:23:51.326434+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:23:51.853722+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:23:52.383264+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:23:52.907901+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:23:53.440968+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:23:53.968630+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:23:54.496014+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:23:55.021100+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:23:55.545002+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:23:56.067949+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:23:56.594264+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:23:57.120448+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:23:57.646760+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:23:58.175501+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:23:58.702361+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:23:59.227002+00:00"}
+
+// Запуск после sudo docker kill postgres-slave1, ифслутв - меняются, postgress_ip не меняются - все запросы работают через один экземпляр postgres
+Send 20 requests to http://localhost:8080/data...
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:33.731474+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:34.258924+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:34.783784+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:35.307767+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:35.833306+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:36.381703+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:36.914439+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:37.440059+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:37.968921+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:38.495995+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:39.019938+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:39.545763+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:40.072113+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:40.598999+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:41.123799+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:41.647241+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:42.171937+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:42.699147+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:43.223851+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:25:43.749179+00:00"}
+
+
+// Запуск после sudo docker-compose restart  postgres-slave1, снова все в порядке, ip разные
+Send 20 requests to http://localhost:8080/data...
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:26:49.077556+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:26:49.607165+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:26:50.130896+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:26:50.659447+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:26:51.183084+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:26:51.709950+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:26:52.234947+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:26:52.760654+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:26:53.286031+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:26:53.814557+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:26:54.340331+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:26:54.868315+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:26:55.392871+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:26:55.916909+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:26:56.442069+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:26:56.966220+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:26:57.494378+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:26:58.018062+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:26:58.543544+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:26:59.069659+00:00"}
+
+// Запуск после sodo docker kill backend1, все запросы обрабатывает backend2, используя оба экземпляра postgres
+Send 20 requests to http://localhost:8080/data...
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:32:45.055989+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:32:45.584652+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:32:46.110761+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:32:46.639192+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:32:47.163917+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:32:47.688631+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:32:48.213977+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:32:51.841342+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:32:52.366654+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:32:52.892398+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:32:53.416266+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:32:53.942851+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:32:54.467425+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:32:58.047260+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:32:58.576264+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:32:59.103224+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:32:59.631527+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:33:00.155841+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:33:00.681641+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:33:01.208197+00:00"}
+
+// Запуск после sudo docker-compose restart backend1 - сова работают обе инстанции и использую свой экземпляр postgres
+Send 20 requests to http://localhost:8080/data...
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:37:22.980030+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:37:23.507234+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:37:24.031531+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:37:24.556495+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:37:25.081966+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:37:25.609447+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:37:26.135386+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:37:26.660781+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:37:27.187218+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:37:27.711965+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:37:28.236479+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:37:28.761705+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:37:29.285166+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:37:29.823392+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:37:30.355831+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:37:30.880042+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:37:31.407416+00:00"}
+
+{"backend_id":"backend2","postgres_ip":"172.18.0.2","timestamp":"2025-09-13 13:37:31.930660+00:00"}
+
+{"backend_id":"backend1","postgres_ip":"172.18.0.3","timestamp":"2025-09-13 13:37:32.458497+00:00"}
+
